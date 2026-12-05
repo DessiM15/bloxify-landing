@@ -26,7 +26,7 @@ export async function POST(request: Request) {
 
     // Send notification email to support
     const { error } = await resend.emails.send({
-      from: "Bloxify Artists <hello@updates.bloxify.app>",
+      from: "Bloxify Artists <support@bloxify.app>",
       to: "support@bloxify.app",
       subject: `New Artist Submission: ${name.trim()}`,
       text: `New artist submission on Bloxify:\n\nName: ${name.trim()}\nEmail: ${trimmedEmail}\nGenre: ${genre?.trim() || "Not specified"}\nMusic Link: ${musicLink.trim()}\n\nTime: ${new Date().toISOString()}`,
