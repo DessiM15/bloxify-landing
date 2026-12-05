@@ -10,13 +10,25 @@ import DailyRewards from "@/components/sections/DailyRewards";
 import Soundtrack from "@/components/sections/Soundtrack";
 import DownloadCTA from "@/components/sections/DownloadCTA";
 import Footer from "@/components/sections/Footer";
+import CampaignHero from "@/components/giveaway/CampaignHero";
+import CampaignBar from "@/components/giveaway/CampaignBar";
+import { isCampaignPreview, isCampaignSkinLive } from "@/lib/giveaway/campaign";
+import { getGiveawayStatus } from "@/lib/giveaway/status";
 
-export default function Home() {
+// Re-check once a minute so the counter stays fresh and the campaign skin
+// switches itself off when the giveaway ends.
+export const revalidate = 60;
+
+export default async function Home() {
+  // 2027 by 2027 campaign skin. One switch: src/lib/giveaway/campaign.ts
+  const campaign = isCampaignSkinLive();
+  const status = campaign ? await getGiveawayStatus() : null;
+
   return (
     <>
       <Navbar />
       <main>
-        <Hero />
+        {campaign ? <CampaignHero status={status} preview={isCampaignPreview()} /> : <Hero />}
         <MarqueeBar />
         <LiveNow />
         <GameModes />
@@ -29,6 +41,7 @@ export default function Home() {
         <DownloadCTA />
       </main>
       <Footer />
+      {campaign && <CampaignBar status={status} />}
     </>
   );
 }

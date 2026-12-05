@@ -1,0 +1,663 @@
+/* Festival-night poster look for the 2027 by 2027 giveaway. Everything is scoped under .g27. */
+
+.g27.g27f {
+  background: linear-gradient(180deg, #060518 0%, #0a0c28 50%, #05030f 100%);
+}
+
+/* poster type: heavy italic sans */
+.g27-it {
+  font-family: var(--font-g27), var(--font-jakarta), system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+/* ── fireworks: a rocket climbs, bursts, the sparks drift down and fade, then it goes again ── */
+.g27-fwk {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.g27-fwk__burst {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  filter: drop-shadow(0 0 7px var(--fw-a));
+  transform-origin: 50% 50%;
+  animation: g27-fwk-burst var(--fw-d, 4.5s) linear var(--fw-delay, 0s) infinite;
+}
+.g27-fwk__trail {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 46%;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fff 0%, var(--fw-a) 30%, transparent 100%);
+  box-shadow: 0 0 10px var(--fw-a);
+  opacity: 0;
+  animation: g27-fwk-trail var(--fw-d, 4.5s) linear var(--fw-delay, 0s) infinite;
+}
+.g27-fwk__flash {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--fw-a) 28%, transparent 68%);
+  opacity: 0;
+  animation: g27-fwk-flash var(--fw-d, 4.5s) linear var(--fw-delay, 0s) infinite;
+}
+@keyframes g27-fwk-trail {
+  0% { transform: translateY(330%) scaleY(1); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  3% { opacity: 1; }
+  20% { transform: translateY(0) scaleY(0.5); opacity: 1; }
+  23%, 100% { transform: translateY(0) scaleY(0.1); opacity: 0; }
+}
+@keyframes g27-fwk-burst {
+  0%, 20% { transform: scale(0.03); opacity: 0; }
+  22% { transform: scale(0.08); opacity: 1; animation-timing-function: cubic-bezier(0.08, 0.75, 0.2, 1); }
+  52% { transform: scale(1); opacity: 1; animation-timing-function: ease-in; }
+  78% { transform: translateY(5%) scale(1.07); opacity: 0.55; }
+  92%, 100% { transform: translateY(10%) scale(1.1); opacity: 0; }
+}
+@keyframes g27-fwk-flash {
+  0%, 20% { transform: scale(0.2); opacity: 0; }
+  24% { transform: scale(1); opacity: 0.95; }
+  42%, 100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ── the stage photograph and the lights that move over it ──
+   The photograph is 2752 x 1536. Blox stands at 67.5% across and 47% down.
+   --pw (width), --px and --py (left and top) are set by the layout further down. */
+.g27-hero__blox { container-type: size; }
+.g27-photo {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  width: var(--pw);
+  aspect-ratio: 2752 / 1536;
+}
+.g27-photo__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* the top melts into the night sky behind it, the bottom into the dark */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 90%, transparent 100%);
+}
+/* stage light breathing behind Blox */
+.g27-photo__glow {
+  position: absolute;
+  left: 67.5%;
+  top: 47%;
+  width: 46%;
+  height: 78%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 143, 200, 0.5) 0%, rgba(120, 220, 255, 0.28) 45%, transparent 100%);
+  mix-blend-mode: screen;
+  animation: g27-photoglow 3.2s ease-in-out infinite alternate;
+}
+@keyframes g27-photoglow {
+  from { opacity: 0.15; transform: scale(0.94); }
+  to { opacity: 0.75; transform: scale(1.04); }
+}
+.g27-twinkle {
+  position: absolute;
+  aspect-ratio: 1;
+  min-width: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgba(200, 220, 255, 0.9);
+  animation: g27-twinkle 3s ease-in-out infinite alternate;
+}
+@keyframes g27-twinkle {
+  from { opacity: 0.1; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1.25); }
+}
+/* thin lasers that sweep slowly from the two emitters on the stage */
+.g27-plaser {
+  position: absolute;
+  width: 46%;
+  height: max(2px, 0.13%);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, currentColor 0%, currentColor 45%, transparent 100%);
+  box-shadow: 0 0 10px currentColor;
+  mix-blend-mode: screen;
+  opacity: 0.75;
+  animation: g27-plaser 6s ease-in-out infinite alternate;
+}
+@keyframes g27-plaser {
+  from { transform: rotate(var(--lz-from)); }
+  to { transform: rotate(var(--lz-to)); }
+}
+/* darkens the part of the picture that sits behind the words */
+.g27-photo__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(5, 3, 15, 0.55) 74%, rgba(5, 3, 15, 0.9) 100%);
+}
+
+/* a little life in the poster pieces */
+.g27-gold { animation: g27-goldglow 2.2s ease-in-out infinite alternate; }
+@keyframes g27-goldglow {
+  from { filter: drop-shadow(0 0 10px rgba(255, 214, 58, 0.6)) drop-shadow(0 12px 26px rgba(0, 0, 0, 0.5)); }
+  to { filter: drop-shadow(0 0 26px rgba(255, 214, 58, 1)) drop-shadow(0 12px 26px rgba(0, 0, 0, 0.5)); }
+}
+.g27-pill { animation: g27-pillpop 1.8s ease-in-out infinite alternate; }
+@keyframes g27-pillpop {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+
+/* ── the poster title ── */
+.g27-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.86;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  --g27-t: clamp(4.4rem, 17vw, 9rem);
+}
+.g27-title--xl { --g27-t: clamp(4.6rem, 19vw, 12.5rem); }
+.g27-title__brand {
+  font-size: calc(var(--g27-t) * 0.42);
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #ff8f2e 0%, #ffd63a 20%, #7dff55 40%, #35e8ff 60%, #b06bff 80%, #ff3fd3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.05em 0 #2a0a6e) drop-shadow(0 0 0.28em rgba(255, 255, 255, 0.35));
+  padding: 0 0.12em;
+}
+.g27-title__big {
+  font-size: var(--g27-t);
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 42%, #d9ccff 70%, #a98bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.045em 0 #7a35ff) drop-shadow(0 0.09em 0 #3d12a8) drop-shadow(0 0 0.22em rgba(210, 59, 255, 0.95));
+  padding: 0 0.1em;
+  margin-top: 0.02em;
+}
+.g27-title__by {
+  font-size: calc(var(--g27-t) * 0.5);
+  margin-top: 0.04em;
+  padding: 0 0.12em;
+  white-space: nowrap;
+}
+.g27-title__by-w {
+  background: linear-gradient(180deg, #fff 0%, #dcd0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.05em 0 #3d12a8) drop-shadow(0 0 0.2em rgba(210, 59, 255, 0.8));
+}
+.g27-title__by-p {
+  background: linear-gradient(180deg, #ff9be9 0%, #ff3fd3 55%, #d21fb0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.05em 0 #5a0a6e) drop-shadow(0 0 0.22em rgba(255, 63, 211, 0.95));
+}
+
+/* ── gold prize ticket ── */
+.g27-gold {
+  --notch: 15px;
+  position: relative;
+  padding: 4px;
+  background: linear-gradient(135deg, #fff3a8 0%, #ffd63a 30%, #ff9d1e 60%, #ffe98a 100%);
+  filter: drop-shadow(0 0 16px rgba(255, 214, 58, 0.85)) drop-shadow(0 12px 26px rgba(0, 0, 0, 0.5));
+}
+.g27-gold,
+.g27-gold__inner {
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000) top left / 51% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000) top right / 51% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000) bottom right / 51% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000) top left / 51% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000) top right / 51% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000) bottom right / 51% 51% no-repeat;
+}
+.g27-gold__inner {
+  --notch: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.6rem, 2.5vw, 1.4rem);
+  padding: clamp(1rem, 3vw, 1.6rem) clamp(1.1rem, 4vw, 2.4rem);
+  background:
+    radial-gradient(120% 140% at 50% 0%, rgba(255, 214, 58, 0.16), transparent 60%),
+    linear-gradient(180deg, #1a0a3e 0%, #0d0522 100%);
+  text-align: center;
+}
+.g27-gold__icon { width: clamp(64px, 14vw, 128px); flex: none; filter: drop-shadow(0 0 10px rgba(255, 63, 211, 0.9)); }
+.g27-gold__lead { display: block; color: #fff; font-size: clamp(1.15rem, 3.6vw, 2rem); line-height: 1.1; }
+.g27-gold__main {
+  display: block;
+  font-size: clamp(1.75rem, 6.4vw, 3.5rem);
+  line-height: 1.05;
+  color: var(--yellow);
+  text-shadow: 0 0 22px rgba(255, 214, 58, 0.7), 0 3px 0 #a3168f;
+}
+.g27-gold__year {
+  display: block;
+  font-size: clamp(1.75rem, 6.4vw, 3.5rem);
+  line-height: 1;
+  color: var(--pink);
+  text-shadow: 0 0 22px rgba(255, 63, 211, 0.85);
+}
+
+/* ── neon pills and rows ── */
+.g27-pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.7em 1.5em;
+  background: linear-gradient(180deg, #ff5fe0 0%, #e01fc0 55%, #b312a8 100%);
+  border: 2px solid #ff9be9;
+  box-shadow: 0 0 26px rgba(255, 63, 211, 0.85), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+  color: #fff;
+  font-size: clamp(1.05rem, 3.2vw, 1.6rem);
+  line-height: 1.15;
+  text-shadow: 0 2px 0 rgba(90, 10, 110, 0.6);
+}
+.g27-pill b { color: var(--yellow); font-weight: inherit; }
+
+.g27-heading {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.35em 1.3em;
+  border: 3px solid #ff9be9;
+  background: rgba(60, 12, 120, 0.7);
+  box-shadow: 0 0 22px rgba(255, 63, 211, 0.9), inset 0 0 18px rgba(255, 63, 211, 0.45);
+  color: #fff;
+  font-size: clamp(2rem, 7vw, 3.6rem);
+  line-height: 1.1;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.55);
+}
+
+.g27-neon {
+  --tone: var(--pink);
+  border-radius: 26px;
+  border: 2.5px solid var(--tone);
+  background: rgba(22, 8, 66, 0.78);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--tone) 80%, transparent), inset 0 0 20px color-mix(in srgb, var(--tone) 28%, transparent);
+  backdrop-filter: blur(6px);
+}
+.g27-neon--cyan { --tone: var(--cyan); }
+.g27-neon--yellow { --tone: var(--yellow); }
+.g27-neon--violet { --tone: #b06bff; }
+
+.g27-row {
+  --tone: var(--pink);
+  display: flex;
+  align-items: center;
+  gap: clamp(0.7rem, 2.6vw, 1.4rem);
+  padding: clamp(0.9rem, 2.6vw, 1.35rem) clamp(0.9rem, 3vw, 1.7rem);
+  border-radius: 26px;
+  border: 2.5px solid var(--tone);
+  background: rgba(22, 8, 66, 0.82);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--tone) 85%, transparent), inset 0 0 22px color-mix(in srgb, var(--tone) 30%, transparent);
+}
+.g27-row--cyan { --tone: var(--cyan); }
+.g27-row--violet { --tone: #b06bff; }
+.g27-row--lime { --tone: var(--lime); }
+.g27-row__n {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(3rem, 10vw, 4.6rem);
+  height: clamp(3rem, 10vw, 4.6rem);
+  border-radius: 28%;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 70%, #fff) 0%, var(--tone) 55%, color-mix(in srgb, var(--tone) 70%, #000) 100%);
+  box-shadow: 0 0 18px var(--tone), inset 0 3px 0 rgba(255, 255, 255, 0.55);
+  color: #fff;
+  font-size: clamp(1.7rem, 6vw, 2.8rem);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+.g27-row__rule { flex: none; align-self: stretch; width: 2px; background: var(--tone); opacity: 0.7; border-radius: 2px; }
+.g27-row__title { color: #fff; font-size: clamp(1.25rem, 4.6vw, 2.15rem); line-height: 1.12; }
+.g27-row__accent { color: var(--yellow); text-shadow: 0 0 16px rgba(255, 214, 58, 0.55); }
+.g27-row__body { margin-top: 0.3rem; color: rgba(255, 247, 240, 0.82); font-size: clamp(0.85rem, 2.4vw, 1rem); line-height: 1.45; }
+.g27-row__icon { flex: none; width: clamp(40px, 9vw, 62px); height: auto; filter: drop-shadow(0 0 9px var(--tone)); }
+.g27-row__icon--wide { width: clamp(62px, 15vw, 112px); }
+
+/* counter in the poster style */
+.g27-count { font-size: clamp(3.4rem, 13vw, 5.6rem); line-height: 1; color: var(--yellow); text-shadow: 0 0 28px rgba(255, 214, 58, 0.7), 0 4px 0 #a3168f; }
+
+/* glowing cubes in the bottom corners */
+.g27-cube {
+  position: absolute;
+  width: clamp(54px, 9vw, 110px);
+  aspect-ratio: 1;
+  border-radius: 14%;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--tone) 55%, #fff), var(--tone) 60%, color-mix(in srgb, var(--tone) 60%, #000));
+  box-shadow: 0 0 34px var(--tone), inset 0 5px 0 rgba(255, 255, 255, 0.5), inset 0 -8px 0 rgba(0, 0, 0, 0.22);
+  opacity: 0.9;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ONE-SCREEN LAYOUT
+   Every size below is a multiple of --u. One screen is 100 of them tall, and
+   --u also shrinks when the window is narrow, so a section keeps its
+   proportions and stays inside one screen on any window shape.
+   Stacked (phones, tablets, tall windows) by default; side by side when the
+   window is wide.
+   ══════════════════════════════════════════════════════════════════════════ */
+.g27-fit,
+.g27-sec {
+  --vh: max((100svh - var(--g27-top, 0px)) / 100, 5.6px);
+  --u: min(var(--vh), 1.86vw);
+}
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .g27-fit,
+  .g27-sec {
+    --vh: max((100svh - var(--g27-top, 0px)) / 100, 6px);
+    --u: min(var(--vh), 0.6vw);
+  }
+}
+
+.g27-fit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  min-height: calc(100 * var(--vh));
+}
+
+/* stacked: title, Blox, then the rest */
+.g27-hero {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  width: 100%;
+  max-width: calc(64 * var(--u));
+  margin: 0 auto;
+  padding: max(60px, calc(9 * var(--u))) calc(2.2 * var(--u)) calc(1.2 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(0.8 * var(--u));
+  text-align: center;
+}
+.g27-hero__title { position: relative; }
+.g27-hero__preview {
+  display: inline-block;
+  margin-bottom: calc(0.8 * var(--u));
+  padding: 0.2em 0.8em;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: var(--void);
+  font-size: max(9px, calc(1.25 * var(--u)));
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.g27-fit .g27-title { --g27-t: calc(7.6 * var(--u)); }
+/* The box between the title and the rest is where Blox stands. The photograph is scaled so Blox
+   fills that box, and is never so small that it stops covering the width of the window. */
+.g27-hero__blox {
+  position: relative;
+  z-index: -1;
+  align-self: stretch;
+  flex: 1 1 0;
+  min-height: calc(15.5 * var(--u));
+}
+.g27-photo {
+  --pw: clamp(170vw, 448cqh, 330vw);
+  --px: calc(50cqw - 0.675 * var(--pw));
+  --py: calc(50cqh - 0.435 * var(--pw) / 1.7917);
+}
+.g27-hero__body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(0.8 * var(--u));
+}
+.g27-hero__tag {
+  font-size: calc(3.1 * var(--u));
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(61, 18, 168, 0.9), 0 0 18px rgba(210, 59, 255, 0.7);
+}
+.g27-hero__ticket { width: 100%; max-width: calc(58 * var(--u)); }
+.g27-fit .g27-gold { --notch: calc(1.5 * var(--u)); padding: max(3px, calc(0.4 * var(--u))); }
+.g27-fit .g27-gold__inner {
+  --notch: calc(1.3 * var(--u));
+  gap: calc(1.6 * var(--u));
+  padding: calc(1.25 * var(--u)) calc(2 * var(--u));
+}
+.g27-fit .g27-gold__icon { width: calc(10.5 * var(--u)); }
+.g27-fit .g27-gold__lead { font-size: calc(2.5 * var(--u)); }
+.g27-fit .g27-gold__main,
+.g27-fit .g27-gold__year { font-size: calc(3.9 * var(--u)); }
+.g27-hero__pill { font-size: calc(2.5 * var(--u)); padding: 0.5em 1.3em; }
+.g27-hero__count {
+  width: 100%;
+  max-width: calc(56 * var(--u));
+  padding: calc(0.75 * var(--u)) calc(1.8 * var(--u));
+  border-radius: calc(2.2 * var(--u));
+}
+.g27-hero__count-line { font-size: calc(1.85 * var(--u)); line-height: 1.2; color: #fff; }
+.g27-hero__count-n { font-size: 1.3em; color: var(--yellow); text-shadow: 0 0 18px rgba(255, 214, 58, 0.7); }
+.g27-hero__count-togo { margin-left: 0.7em; color: var(--cyan); white-space: nowrap; }
+.g27-hero__track { height: calc(1.3 * var(--u)); margin-top: calc(0.45 * var(--u)); border-width: 1px; }
+.g27-hero__track .g27-fill { min-width: calc(1.3 * var(--u)); }
+.g27-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1.2 * var(--u)) calc(1.6 * var(--u));
+}
+.g27-hero__btn { display: none; font-size: calc(2.3 * var(--u)); padding: 0.7em 1.6em; }
+.g27-hero__more {
+  flex-basis: 100%;
+  color: #fff;
+  font-size: calc(2 * var(--u));
+  line-height: 1.1;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-shadow: 0 0 14px rgba(255, 63, 211, 0.9);
+}
+.g27-hero__badge { display: inline-block; border-radius: 8px; transition: transform 0.2s ease; }
+.g27-hero__badge:hover { transform: scale(1.05); }
+.g27-hero__badge:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.g27-hero__badge img { height: max(33px, calc(5.2 * var(--u))); width: auto; display: block; }
+.g27-hero__fine {
+  max-width: calc(60 * var(--u));
+  padding: calc(0.8 * var(--u)) calc(1.4 * var(--u));
+  border-radius: calc(1.6 * var(--u));
+  background: rgba(6, 5, 26, 0.62);
+  backdrop-filter: blur(4px);
+  color: var(--snow-dim);
+  font-size: max(9px, calc(1.25 * var(--u)));
+  line-height: 1.3;
+}
+
+/* very short screens: the one-line encouragement gives up its place (the live count never does) */
+@media (max-height: 620px) {
+  .g27-hero__count--plain { display: none; }
+}
+
+/* wide windows: the words sit in the open sky on the left, Blox and the stage on the right */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .g27-hero {
+    max-width: none;
+    margin: 0;
+    padding: max(66px, calc(9 * var(--u))) 0 calc(2 * var(--u)) 2vw;
+    align-items: flex-start;
+    justify-content: center;
+    gap: calc(1.4 * var(--u));
+  }
+  .g27-hero__title,
+  .g27-hero__body { width: 38vw; }
+  .g27-hero__body { gap: calc(1.15 * var(--u)); }
+  .g27-hero__blox { position: absolute; inset: 0; min-height: 0; }
+  /* the whole picture across the window; on taller windows the night sky above it is extended */
+  .g27-photo {
+    --pw: 100cqw;
+    --px: calc(100cqw - var(--pw));
+    --gap: calc(100cqh - var(--pw) / 1.7917);
+    --py: max(var(--gap), 0.65 * var(--gap));
+  }
+  .g27-photo__shade {
+    background:
+      linear-gradient(90deg, rgba(6, 5, 24, 0.6) 0%, rgba(6, 5, 24, 0.42) 34%, transparent 50%),
+      linear-gradient(180deg, transparent 80%, rgba(5, 3, 15, 0.6) 100%);
+  }
+  .g27-fit .g27-title { --g27-t: calc(12.6 * var(--u)); }
+  .g27-hero__tag { font-size: calc(3.5 * var(--u)); }
+  .g27-hero__ticket { max-width: calc(62 * var(--u)); }
+  .g27-fit .g27-gold__icon { width: calc(12 * var(--u)); }
+  .g27-fit .g27-gold__lead { font-size: calc(2.8 * var(--u)); }
+  .g27-fit .g27-gold__main,
+  .g27-fit .g27-gold__year { font-size: calc(4.8 * var(--u)); }
+  .g27-hero__pill { font-size: calc(2.7 * var(--u)); }
+  .g27-hero__count { max-width: calc(58 * var(--u)); padding: calc(1.1 * var(--u)) calc(1.8 * var(--u)); }
+  .g27-hero__count-line { font-size: calc(2.3 * var(--u)); }
+  .g27-hero__count-n { font-size: 1.7em; }
+  .g27-hero__track { height: calc(2.1 * var(--u)); margin-top: calc(0.7 * var(--u)); border-width: 2px; }
+  .g27-hero__track .g27-fill { min-width: calc(2.1 * var(--u)); }
+  .g27-hero__btn { display: inline-flex; }
+  .g27-hero__more { display: none; }
+  .g27-hero__fine { max-width: calc(62 * var(--u)); font-size: max(10px, calc(1.25 * var(--u))); line-height: 1.38; }
+}
+
+/* ── the /2027 sections under the poster: each one fills, and fits, one screen ── */
+.g27-sec {
+  position: relative;
+  /* the stage picture again, dimmed and blurred, fading into the night sky above and below */
+  background:
+    linear-gradient(180deg, #060518 0%, rgba(6, 5, 24, 0) 16%, rgba(6, 5, 24, 0) 84%, #060518 100%),
+    linear-gradient(rgba(6, 5, 24, 0.3), rgba(6, 5, 24, 0.3)),
+    url("/images/giveaway/stage-soft.webp") 67% 60% / cover no-repeat;
+  min-height: calc(100 * var(--vh));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1.5 * var(--u));
+  padding: calc(2 * var(--u)) calc(2.2 * var(--u));
+  text-align: center;
+}
+.g27-sec .g27-heading { font-size: calc(3.8 * var(--u)); border-width: max(2px, calc(0.35 * var(--u))); }
+.g27-sec__rows {
+  width: 100%;
+  max-width: calc(64 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.1 * var(--u));
+  text-align: left;
+}
+.g27-sec .g27-row {
+  gap: calc(1.3 * var(--u));
+  padding: calc(0.95 * var(--u)) calc(1.5 * var(--u));
+  border-radius: calc(2.4 * var(--u));
+}
+.g27-sec .g27-row__n { width: calc(5.2 * var(--u)); height: calc(5.2 * var(--u)); font-size: calc(3.2 * var(--u)); }
+.g27-sec .g27-row__title { font-size: calc(2.35 * var(--u)); line-height: 1.08; }
+.g27-sec .g27-row__body { margin-top: calc(0.25 * var(--u)); font-size: max(10px, calc(1.45 * var(--u))); line-height: 1.3; }
+.g27-sec .g27-row__icon { width: calc(4.2 * var(--u)); }
+.g27-sec .g27-row__icon--wide { width: calc(6.6 * var(--u)); }
+.g27-sec__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(0.7 * var(--u));
+  font-size: max(9px, calc(1.3 * var(--u)));
+  text-transform: uppercase;
+  color: #fff;
+}
+.g27-sec__chips li {
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: rgba(6, 5, 26, 0.6);
+}
+.g27-sec__note {
+  max-width: calc(62 * var(--u));
+  color: var(--snow-dim);
+  font-size: max(10px, calc(1.4 * var(--u)));
+  line-height: 1.38;
+}
+.g27-sec__cards {
+  width: 100%;
+  max-width: calc(64 * var(--u));
+  display: grid;
+  gap: calc(2 * var(--u));
+  text-align: left;
+}
+.g27-sec__card { padding: calc(2 * var(--u)) calc(2.4 * var(--u)); border-radius: calc(2.6 * var(--u)); }
+.g27-sec__card h2 { font-size: calc(3.2 * var(--u)); line-height: 1.1; }
+.g27-sec__card dl { margin-top: calc(1.2 * var(--u)); display: grid; gap: calc(0.9 * var(--u)); }
+.g27-sec__card dt { font-size: calc(2.2 * var(--u)); line-height: 1.15; color: var(--snow); }
+.g27-sec__card dd,
+.g27-sec__card p { color: var(--snow-dim); font-size: max(10.5px, calc(1.5 * var(--u))); line-height: 1.4; }
+.g27-sec__card p { margin-top: calc(1.2 * var(--u)); }
+
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .g27-sec { gap: calc(2.6 * var(--u)); padding: calc(3 * var(--u)) calc(2.2 * var(--u)); }
+  .g27-sec .g27-row__title { line-height: 1.12; }
+  .g27-sec__chips li { padding: 0.45em 1em; }
+  .g27-sec__note { line-height: 1.45; }
+  .g27-sec .g27-heading { font-size: calc(5.4 * var(--u)); }
+  .g27-sec__rows { max-width: calc(96 * var(--u)); gap: calc(1.9 * var(--u)); }
+  .g27-sec .g27-row { padding: calc(1.6 * var(--u)) calc(2.6 * var(--u)); gap: calc(2.2 * var(--u)); }
+  .g27-sec .g27-row__n { width: calc(8 * var(--u)); height: calc(8 * var(--u)); font-size: calc(4.8 * var(--u)); }
+  .g27-sec .g27-row__title { font-size: calc(3.5 * var(--u)); }
+  .g27-sec .g27-row__body { font-size: max(11px, calc(1.75 * var(--u))); }
+  .g27-sec .g27-row__icon { width: calc(6.4 * var(--u)); }
+  .g27-sec .g27-row__icon--wide { width: calc(12 * var(--u)); }
+  .g27-sec__chips { font-size: max(11px, calc(1.7 * var(--u))); }
+  .g27-sec__note { max-width: calc(96 * var(--u)); font-size: max(11px, calc(1.6 * var(--u))); }
+  .g27-sec__cards { max-width: calc(130 * var(--u)); grid-template-columns: 1fr 1fr; gap: calc(3 * var(--u)); }
+  .g27-sec__card { padding: calc(3.4 * var(--u)) calc(3.8 * var(--u)); }
+  .g27-sec__card h2 { font-size: calc(4.6 * var(--u)); }
+  .g27-sec__card dl { gap: calc(1.7 * var(--u)); margin-top: calc(2.2 * var(--u)); }
+  .g27-sec__card dt { font-size: calc(3.1 * var(--u)); }
+  .g27-sec__card dd,
+  .g27-sec__card p { font-size: max(12px, calc(2 * var(--u))); }
+  .g27-sec__card p { margin-top: calc(2.2 * var(--u)); }
+}
+
+/* the small header drawn over the top of the poster on /2027 */
+.g27-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(1.6 * var(--u)) calc(3 * var(--u));
+}
+.g27-top img { height: max(26px, calc(4.4 * var(--u))); width: auto; }
+.g27-top a { font-size: max(12px, calc(1.6 * var(--u))); }
+
+@media (prefers-reduced-motion: reduce) {
+  .g27-fwk__burst,
+  .g27-fwk__trail,
+  .g27-fwk__flash,
+  .g27-twinkle,
+  .g27-plaser,
+  .g27-photo__glow,
+  .g27-gold,
+  .g27-pill {
+    animation: none;
+  }
+  /* with motion off the photograph stands on its own: it has its own fireworks and lasers */
+  .g27-fwk,
+  .g27-plaser { display: none; }
+  .g27-photo__glow { opacity: 0.3; }
+  .g27-twinkle { opacity: 0.8; }
+}
