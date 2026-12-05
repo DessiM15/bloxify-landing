@@ -5,17 +5,29 @@
  * (Bloxify game repo, src/constants/giveawayRules.ts) must carry the same
  * words and the same version string.
  *
- * STATUS: FINAL as of December 3, 2026 (owners' decision; not reviewed by a
- * lawyer). After this is published, any change to the words needs a new
- * RULES_VERSION and the same change in the in-app copy. The in-app copy is
- * generated from this file by _project/landing-site/make-in-app-rules.cjs in
- * the portal repo. If RULES_STATUS is set back to "draft" the page shows a
- * draft banner and is hidden from search engines.
+ * THE START DATE is the one thing left open. It is filled in on the day the
+ * app update is submitted to the stores (that day plus 5 days). Fill in
+ * PROMOTION_START_DATE below, e.g. "December 13, 2026", and nothing else:
+ * the rules, the page and the home-page skin all read it, and RULES_STATUS
+ * becomes "final" by itself. Until then the text carries the marker
+ * [START DATE], the page shows a draft banner and is hidden from search
+ * engines, and the skin stays off.
+ *
+ * Not reviewed by a lawyer (owners' decision). After the rules are published,
+ * any change to the words needs a new RULES_VERSION and the same change in
+ * the in-app copy. The in-app copy is generated from this file by
+ * _project/landing-site/make-in-app-rules.cjs in the portal repo.
  */
 
-export const RULES_STATUS: "draft" | "final" = "final";
+/** The day entries open, at 12:00:00 a.m. Central Time. "" = not chosen yet. */
+export const PROMOTION_START_DATE: string = "";
+
+/** What the rules and the site print for the start date. */
+export const START_DATE_TEXT = PROMOTION_START_DATE || "[START DATE]";
+
+export const RULES_STATUS: "draft" | "final" = PROMOTION_START_DATE ? "final" : "draft";
 export const RULES_VERSION = "2027-v1";
-export const RULES_LAST_UPDATED = "December 3, 2026";
+export const RULES_LAST_UPDATED = "December 5, 2026";
 
 export type RulesBlock =
   | string
@@ -51,8 +63,8 @@ export const RULES_SECTIONS: RulesSection[] = [
   {
     title: "Promotion period",
     blocks: [
-      "The Promotion begins on December 13, 2026 at 12:00 a.m. Central Time (the \"Entry Start Date\"). Entries are made in the version of the Bloxify app that includes the 2027 by 2027 entry screen. If that version is released after December 13, 2026, the Entry Start Date is the day it is released, and Sponsor will post that date at bloxify.app/2027. No entry can be made before the Entry Start Date. The app version may become available in the App Store and in Google Play at different times; this does not change the number of entries anyone receives.",
-      "Entries close on March 10, 2027 at 11:59:59 p.m. Central Time. The time from the Entry Start Date until entries close is the \"Promotion Period\". Sponsor's database clock is the official timekeeper.",
+      `The Promotion begins at 12:00:00 a.m. Central Time on ${START_DATE_TEXT} (the "Entry Start Date") and ends at 11:59:59 p.m. Central Time on March 10, 2027, when entries close (the "Promotion Period"). Sponsor's database clock is the official timekeeper for the Promotion. No entry can be made before the Entry Start Date.`,
+      "Entering requires the current version of the Bloxify app, which includes the 2027 by 2027 entry screen. Earlier versions of the app do not show it. The app version may become available in the App Store and in Google Play at different times; this does not change the number of entries anyone receives.",
     ],
   },
   {

@@ -12,7 +12,7 @@
  * To look at the skin before the rules are final, run the site locally with
  * the env var GIVEAWAY_SKIN_PREVIEW=1. Never set that var in Vercel production.
  */
-import { RULES_STATUS } from "./rules";
+import { RULES_STATUS, START_DATE_TEXT } from "./rules";
 
 export const CAMPAIGN_SKIN_ENABLED = true;
 
@@ -28,8 +28,8 @@ export const CAMPAIGN_SKIN_ENABLED = true;
  */
 export const ENTRIES_OPEN: boolean = false;
 
-/** The day entries open (the start gate in the database, migration 026). */
-export const ENTRIES_OPEN_TARGET = "December 13, 2026";
+/** The day entries open: PROMOTION_START_DATE in rules.ts (and starts_at in the database). */
+export const ENTRIES_OPEN_TARGET = START_DATE_TEXT;
 
 /** Shown on /2027 once entries are open, e.g. "December 13, 2026". */
 export const ENTRIES_OPENED_ON = "";
