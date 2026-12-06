@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
         <h1 className="text-3xl sm:text-4xl font-extrabold text-coral mb-1">
           Privacy Policy
         </h1>
-        <p className="text-cream-dim text-sm mb-10">Last updated: 2026-06-25</p>
+        <p className="text-cream-dim text-sm mb-10">Last updated: 2026-12-06</p>
 
         <div className="space-y-8 text-cream-dim leading-relaxed">
           <p>
@@ -41,7 +41,7 @@ export default function PrivacyPolicy() {
             <h3 className="text-base font-semibold text-cream/90 mb-2">Information you provide directly</h3>
             <ul className="list-disc pl-6 space-y-1.5 mb-5">
               <li><strong className="text-cream">Display name</strong> — chosen by you and shown on leaderboards and to friends.</li>
-              <li><strong className="text-cream">Email address</strong> — only if you choose to link an email account or sign in with Google. Used solely for account recovery and authentication.</li>
+              <li><strong className="text-cream">Email address</strong> — only if you choose to link an email account or sign in with Google. Used for account recovery and authentication and, if you enter the 2027 by 2027 Giveaway or opt in to news, for the purposes described in section 11.</li>
               <li><strong className="text-cream">Referral codes</strong> — if you enter or share an invite code.</li>
             </ul>
 
@@ -55,7 +55,7 @@ export default function PrivacyPolicy() {
 
             <h3 className="text-base font-semibold text-cream/90 mb-2">Information we do NOT collect</h3>
             <ul className="list-disc pl-6 space-y-1.5">
-              <li>We do not collect your real name, phone number, address, or precise location.</li>
+              <li>We do not collect your real name, phone number, address, or precise location, except as described in the giveaway section (section 11).</li>
               <li>We do not access your contacts, photos, or device storage outside of the App&apos;s own data.</li>
               <li>We do not sell your personal information to anyone, ever.</li>
             </ul>
@@ -84,6 +84,7 @@ export default function PrivacyPolicy() {
               <li><strong className="text-cream">RevenueCat</strong> — subscription management for the Season Pass. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer" className="text-coral hover:underline">revenuecat.com/privacy</a></li>
               <li><strong className="text-cream">PostHog</strong> — anonymous product analytics. <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer" className="text-coral hover:underline">posthog.com/privacy</a></li>
               <li><strong className="text-cream">Google Play Billing</strong> — in-app purchase processing. Governed by Google Play&apos;s policies.</li>
+              <li><strong className="text-cream">Resend</strong> — delivery of email, such as the one-time code that confirms your email address. <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-coral hover:underline">resend.com/legal/privacy-policy</a></li>
               <li><strong className="text-cream">Expo Notifications</strong> — delivery of push notifications. Tokens are managed via Apple Push Notification Service and Google Firebase Cloud Messaging.</li>
             </ul>
           </section>
@@ -112,6 +113,9 @@ export default function PrivacyPolicy() {
               you believe a child under 13 has provided us information, please contact us
               so we can remove it.
             </p>
+            <p className="mt-3">
+              The 2027 by 2027 Giveaway is open only to people who are 18 or older. See section 11.
+            </p>
           </section>
 
           {/* Section 6 */}
@@ -121,7 +125,7 @@ export default function PrivacyPolicy() {
             <ul className="list-disc pl-6 space-y-1.5 mb-4">
               <li><strong className="text-cream">Access</strong> the personal data we hold about you.</li>
               <li><strong className="text-cream">Correct</strong> inaccurate data — change your display name in Settings, or contact us.</li>
-              <li><strong className="text-cream">Delete</strong> your account and all associated data — request via the contact below. Account deletion is permanent and removes your data from our backend within 30 days.</li>
+              <li><strong className="text-cream">Delete</strong> your account and all associated data — in the App under Settings, Account, Delete Account, or by request via the contact below. Account deletion is permanent and removes your data from our backend within 30 days.</li>
               <li><strong className="text-cream">Opt out of analytics</strong> — disable advertising ID tracking via your device&apos;s privacy settings.</li>
               <li><strong className="text-cream">Withdraw consent</strong> for push notifications at any time via your device&apos;s notification settings.</li>
             </ul>
@@ -180,9 +184,67 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          {/* Section 11 */}
+          {/* Section 11: the giveaway. Wording agreed with Jay (his STORE-PAPERWORK-DRAFT, 2026-12-06);
+              it must keep matching the Official Rules in src/lib/giveaway/rules.ts and what the server does. */}
+          <section id="giveaway">
+            <h2 className="text-xl font-bold text-cream mb-4">11. 2027 by 2027 Giveaway</h2>
+            <p className="mb-3">
+              Entering the giveaway is optional. You can play Bloxify, and help us reach the player goal,
+              without entering and without giving us any of the information below. The giveaway is governed by
+              its <Link href="/2027#official-rules" className="text-coral hover:underline">Official Rules</Link>.
+            </p>
+            <p className="mb-3">
+              <strong className="text-cream">What we collect if you enter.</strong> Your email address, your date of
+              birth, and your US state of residence. We also record the version of the Official Rules you agreed to
+              and when, a random identifier for your app install, and a scrambled (hashed) form of your network
+              address.
+            </p>
+            <p className="mb-3">
+              <strong className="text-cream">Why.</strong> To confirm you are eligible (18 or older and a legal
+              resident of the 50 United States or DC), to make sure each person enters once, to prevent fraud, to
+              count your entries, and to contact the winner. We send a one-time code to your email to confirm it is
+              yours.
+            </p>
+            <p className="mb-3">
+              <strong className="text-cream">If you are under 18.</strong> We do not keep your date of birth or your
+              email. We keep a note on your game account that it did not pass the age check, so the form cannot be
+              submitted again, and a short-lived abuse-prevention record that is removed within 30 days.
+            </p>
+            <p className="mb-3">
+              <strong className="text-cream">Results you earn entries with.</strong> During the second phase we
+              record which games, levels and daily challenges you finish and whether a revive was used, to apply the
+              Official Rules. If you submit a link to a social post to earn share entries, we keep that link so the
+              post can be checked.
+            </p>
+            <p className="mb-3">
+              <strong className="text-cream">News emails.</strong> We email you Bloxify news only if you tick the
+              separate, optional box. Entering the giveaway is not consent to marketing email, and you can
+              unsubscribe at any time.
+            </p>
+            <p className="mb-3">
+              <strong className="text-cream">Who sees it.</strong> Our service providers process this information
+              for us: Supabase (database and sign-in) and Resend (email delivery). We do not sell it and do not
+              share it with advertisers. If you win, we will ask you separately for the details needed to deliver
+              the prize and to meet US tax reporting rules (such as your legal name, mailing address and a taxpayer
+              ID), and we may publish the winner&apos;s first name, last initial and state as described in the
+              Official Rules.
+            </p>
+            <p className="mb-3">
+              <strong className="text-cream">How long we keep it.</strong> We erase the date of birth, state, stored
+              email copy and install identifier 90 days after the drawing (on or about June 13, 2027). The list of
+              entries is kept as the record that the drawing was fair; it remains linked to your game account until
+              you delete that account. Winner tax records are kept as long as the law requires.
+            </p>
+            <p>
+              <strong className="text-cream">Deleting your account.</strong> If you delete your Bloxify account,
+              your entries are cancelled and the giveaway information above is erased immediately, except the
+              scrambled network address in our abuse-prevention log, which is removed within 30 days.
+            </p>
+          </section>
+
+          {/* Section 12 */}
           <section>
-            <h2 className="text-xl font-bold text-cream mb-4">11. Contact Us</h2>
+            <h2 className="text-xl font-bold text-cream mb-4">12. Contact Us</h2>
             <p className="mb-2">If you have questions about this Privacy Policy or your data, contact us at:</p>
             <p>
               <strong className="text-cream">Email:</strong>{" "}

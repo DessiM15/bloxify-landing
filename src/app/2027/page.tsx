@@ -197,7 +197,7 @@ export default async function Giveaway2027Page() {
             ))}
           </ul>
           <p className="g27-sec__note">
-            One winner. Approximate retail value $2,630. Passes only: travel, lodging and all other costs are not
+            One winner. Approximate retail value $2,632.15. Passes only: travel, lodging and all other costs are not
             included. Entries can never be bought, and you get none for watching ads, leaving reviews, or following
             and liking. Under 18 or outside the US? You can&apos;t enter the drawing, but you still count toward the 2,027.
           </p>

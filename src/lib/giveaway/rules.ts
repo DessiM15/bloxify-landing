@@ -27,7 +27,7 @@ export const START_DATE_TEXT = PROMOTION_START_DATE || "[START DATE]";
 
 export const RULES_STATUS: "draft" | "final" = PROMOTION_START_DATE ? "final" : "draft";
 export const RULES_VERSION = "2027-v1";
-export const RULES_LAST_UPDATED = "December 5, 2026";
+export const RULES_LAST_UPDATED = "December 6, 2026";
 
 export type RulesBlock =
   | string
@@ -158,7 +158,7 @@ export const RULES_SECTIONS: RulesSection[] = [
   {
     title: "The prize",
     blocks: [
-      "One (1) prize: two (2) VIP passes to EDC Las Vegas 2027, the first of the event's two weekends, scheduled for May 14-16, 2027 in Las Vegas, Nevada. Approximate Retail Value (ARV): $2,630.",
+      "One (1) prize: two (2) VIP passes to EDC Las Vegas 2027, the first of the event's two weekends, scheduled for May 14-16, 2027 in Las Vegas, Nevada. Approximate Retail Value (ARV): $2,632.15.",
       "The prize is the two passes only. Travel, lodging, meals, ground transportation, and every other cost of attending are not included and are the winner's responsibility. The winner and their guest must each be 18 or older and must follow the event organizer's terms, ticket terms and entry requirements.",
       "The prize is delivered as two (2) physical event wristbands. After the winner has been verified and has returned all required documents, Sponsor will ship the wristbands to the winner's U.S. street address by a tracked and insured carrier, with a signature required on delivery. Sponsor expects the wristbands to arrive within five (5) to ten (10) business days after that point. The winner must provide a valid U.S. mailing address (no P.O. boxes) and must register or activate the wristbands as the event organizer requires. Sponsor is not responsible for an incorrect address supplied by the winner, or for wristbands that are lost, stolen or damaged after delivery.",
       "The prize is awarded only to the verified winner. It is not transferable and may not be sold or assigned before it is delivered. No cash alternative and no substitution, except that Sponsor may substitute a prize of equal or greater value if the prize becomes unavailable. If the event is cancelled, postponed or changed, the winner receives whatever the event organizer provides to pass holders and nothing more from Sponsor.",
