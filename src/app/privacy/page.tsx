@@ -67,7 +67,7 @@ export default function PrivacyPolicy() {
             <ul className="list-disc pl-6 space-y-1.5">
               <li>To run the game (save your progress, sync between devices, calculate leaderboards).</li>
               <li>To deliver rewarded ads through Google AdMob (only when you opt in by tapping a &ldquo;watch ad&rdquo; button).</li>
-              <li>To process in-app purchases (Season Pass) through RevenueCat and Google Play Billing.</li>
+              <li>To process the one-time Season Pass purchase through RevenueCat, Google Play and the App Store.</li>
               <li>To send optional push notifications (streak reminders, daily challenges, re-engagement) — only with your permission.</li>
               <li>To detect crashes, diagnose performance issues, and improve gameplay.</li>
               <li>To prevent fraud and abuse (e.g., leaderboard manipulation).</li>
@@ -81,9 +81,11 @@ export default function PrivacyPolicy() {
             <ul className="list-disc pl-6 space-y-1.5">
               <li><strong className="text-cream">Supabase</strong> — secure backend hosting for your account and game data. <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer" className="text-coral hover:underline">supabase.com/privacy</a></li>
               <li><strong className="text-cream">Google AdMob</strong> — rewarded video ad delivery. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-coral hover:underline">policies.google.com/privacy</a></li>
-              <li><strong className="text-cream">RevenueCat</strong> — subscription management for the Season Pass. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer" className="text-coral hover:underline">revenuecat.com/privacy</a></li>
+              <li><strong className="text-cream">RevenueCat</strong> — purchase management for the Season Pass, a one-time purchase (Google Play and App Store). <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer" className="text-coral hover:underline">revenuecat.com/privacy</a></li>
               <li><strong className="text-cream">PostHog</strong> — anonymous product analytics. <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer" className="text-coral hover:underline">posthog.com/privacy</a></li>
-              <li><strong className="text-cream">Google Play Billing</strong> — in-app purchase processing. Governed by Google Play&apos;s policies.</li>
+              <li><strong className="text-cream">Google Play Billing</strong> — in-app purchase processing on Android. Governed by Google Play&apos;s policies.</li>
+              <li><strong className="text-cream">Apple (App Store)</strong> — in-app purchase processing on iPhone and iPad. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer" className="text-coral hover:underline">apple.com/legal/privacy</a></li>
+              <li><strong className="text-cream">Sentry</strong> — crash reports: device model, operating system version and what the App was doing when it crashed. No account ID, no device ID and no location. <a href="https://sentry.io/privacy/" target="_blank" rel="noopener noreferrer" className="text-coral hover:underline">sentry.io/privacy</a></li>
               <li><strong className="text-cream">Resend</strong> — delivery of email, such as the one-time code that confirms your email address. <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-coral hover:underline">resend.com/legal/privacy-policy</a></li>
               <li><strong className="text-cream">Expo Notifications</strong> — delivery of push notifications. Tokens are managed via Apple Push Notification Service and Google Firebase Cloud Messaging.</li>
             </ul>
@@ -108,7 +110,8 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-xl font-bold text-cream mb-4">5. Children&apos;s Privacy</h2>
             <p>
-              Bloxify is rated for ages 13 and up and is not directed at children under 13.
+              Bloxify is rated 4+ on the App Store; its Google Play rating is shown on its Google Play
+              listing. The App is not directed at children under 13.
               We do not knowingly collect personal information from children under 13. If
               you believe a child under 13 has provided us information, please contact us
               so we can remove it.
@@ -155,7 +158,7 @@ export default function PrivacyPolicy() {
               We retain your account data for as long as your account is active. If you
               delete your account, all personal data is removed within 30 days, except
               where retention is required by law (e.g., financial records of in-app
-              purchases, retained by Google Play and RevenueCat per their policies).
+              purchases, retained by Google Play, Apple and RevenueCat per their policies).
             </p>
             <p>
               Anonymous analytics events are retained for up to 24 months for
