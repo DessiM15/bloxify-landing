@@ -187,7 +187,7 @@ export default async function Giveaway2027Page() {
               tone="lime"
               title="Bring your friends:"
               accent="up to 10 entries each"
-              body="Share your code. Get 2 entries when a friend enters the drawing, and 8 more once they have played 10 games on 3 different days. Up to 8 friends."
+              body="Share your code. Get 2 entries when a friend enters the drawing, and 8 more once they have played 10 games on 3 different days. Up to 20 friends. Your friend gets 2 extra entries for using your code."
               icon={<FriendsIcon />}
             />
           </ol>

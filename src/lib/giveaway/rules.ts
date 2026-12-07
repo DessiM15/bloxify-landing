@@ -27,7 +27,7 @@ export const START_DATE_TEXT = PROMOTION_START_DATE || "[START DATE]";
 
 export const RULES_STATUS: "draft" | "final" = PROMOTION_START_DATE ? "final" : "draft";
 export const RULES_VERSION = "2027-v1";
-export const RULES_LAST_UPDATED = "December 6, 2026";
+export const RULES_LAST_UPDATED = "December 8, 2026";
 
 export type RulesBlock =
   | string
@@ -101,14 +101,19 @@ export const RULES_SECTIONS: RulesSection[] = [
             ["Enter during Phase 1 (you become a \"2027 Helper\")", "3", "Once"],
             ["Enter during Phase 2", "1", "Once"],
             [
+              "Enter the drawing using a friend's Bloxify invite code. The code must belong to another Bloxify player and must be in place when your own entry is confirmed. Available in Phase 1 and Phase 2.",
+              "2",
+              "Once",
+            ],
+            [
               "A friend you referred enters the drawing. The friend must have used your Bloxify invite code and must complete their own eligible entry. Available in Phase 1 and Phase 2.",
               "2 per friend",
-              "8 friends",
+              "20 friends",
             ],
             [
               "That friend keeps playing: after entering, the friend finishes 10 games on at least 3 different days (what counts is described below). Available in Phase 1 and Phase 2.",
               "8 more per friend",
-              "8 friends",
+              "20 friends",
             ],
           ],
         },
