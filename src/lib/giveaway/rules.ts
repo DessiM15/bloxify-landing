@@ -101,7 +101,7 @@ export const RULES_SECTIONS: RulesSection[] = [
             ["Enter during Phase 1 (you become a \"2027 Helper\")", "3", "Once"],
             ["Enter during Phase 2", "1", "Once"],
             [
-              "Enter the drawing using a friend's Bloxify invite code. The code must belong to another Bloxify player and must be in place when your own entry is confirmed. Available in Phase 1 and Phase 2.",
+              "Enter the drawing after joining Bloxify with a friend's invite code. The code must belong to another Bloxify player, and that player must also enter the drawing. Available in Phase 1 and Phase 2.",
               "2",
               "Once",
             ],
@@ -118,6 +118,7 @@ export const RULES_SECTIONS: RulesSection[] = [
           ],
         },
       },
+      "An invite code can be added only once, on the screen shown when the Bloxify app is first opened after it is installed. You cannot use your own code, you can have only one code, and the first code you add stays. The 2 entries for joining with a friend's code are awarded once both you and the player whose code you used have entered the drawing: if you enter first, they are added when that player enters, and a code from a player who never enters the drawing earns no entries. You receive them even if that player has already reached the limit of 20 friends, and you keep them if that player later deletes their Bloxify account or is disqualified.",
       "For the 8 additional referral entries, a game counts only if your friend plays it to its end after their own entry was confirmed. A game the friend quits does not count. A free-play game counts only if it scores 300 points or more. A completed Adventure level counts as one game. Daily challenges do not count, and a game or level finished after a revive was used does not count. Days are calendar days in Coordinated Universal Time (UTC), measured by Sponsor's database clock at the moment each result is received. A referral counts only while the referred friend remains entered: if the friend deletes their Bloxify account, the entries you received for that friend are cancelled.",
       "The following become available when Phase 2 opens. Only activity completed after Phase 2 opens, and after your own entry was confirmed, counts. For the limits below, a day is a calendar day in Central Time, measured by Sponsor's database clock. A login day is a day on which you open the Bloxify app while signed in to the account you entered with. Login streaks are counted from February 2, 2027: days you logged in before Phase 2 opened do not count toward a streak. A leaderboard week runs from Sunday at 6:00 p.m. Central Time to the following Sunday at 5:59:59 p.m. Central Time.",
       {

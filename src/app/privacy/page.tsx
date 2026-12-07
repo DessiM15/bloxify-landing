@@ -110,8 +110,7 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-xl font-bold text-cream mb-4">5. Children&apos;s Privacy</h2>
             <p>
-              Bloxify is rated 4+ on the App Store; its Google Play rating is shown on its Google Play
-              listing. The App is not directed at children under 13.
+              Bloxify is rated 4+ on the App Store and E for Everyone on Google Play. The App is not directed at children under 13.
               We do not knowingly collect personal information from children under 13. If
               you believe a child under 13 has provided us information, please contact us
               so we can remove it.
