@@ -34,16 +34,19 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border-b border-cream/10 last:border-b-0">
+    <div className="border-b border-white/10 last:border-b-0">
       <button
+        type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between py-4 text-left cursor-pointer group"
+        aria-expanded={open}
+        className="group flex w-full cursor-pointer items-center justify-between rounded-lg py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan"
       >
-        <span className="text-cream font-semibold text-sm sm:text-base pr-4 group-hover:text-coral transition-colors">
+        <span className="pr-4 text-sm font-bold text-snow transition-colors group-hover:text-cyan sm:text-base">
           {question}
         </span>
         <svg
-          className={`w-5 h-5 text-coral flex-shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          aria-hidden="true"
+          className={`w-5 h-5 text-pink flex-shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -55,7 +58,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
       <div
         className={`overflow-hidden transition-all duration-300 ${open ? "max-h-60 pb-4" : "max-h-0"}`}
       >
-        <p className="text-cream-dim text-sm leading-relaxed">{answer}</p>
+        <p className="text-sm leading-relaxed text-snow-dim">{answer}</p>
       </div>
     </div>
   );
@@ -110,26 +113,24 @@ export default function ArtistSubmissionForm() {
   return (
     <div>
       {/* Form */}
-      <div className="glass rounded-2xl p-6 sm:p-8 mb-8">
-        <h3 className="text-2xl font-bold text-cream mb-2">Submit Your Music</h3>
-        <p className="text-cream-dim text-sm mb-6">
-          Share a link to your music and we&apos;ll take a listen.
-        </p>
+      <div className="glass-neon mb-8 rounded-[2rem] p-6 sm:p-8">
+        <p className="font-display text-xs tracking-[0.2em] text-pink text-glow-pink">YOUR SUBMISSION</p>
+        <h3 className="font-display mb-6 mt-2 text-2xl text-snow sm:text-3xl">Tell us about your sound</h3>
 
         {status === "success" ? (
-          <div className="text-center py-6">
-            <p className="text-coral font-semibold text-lg mb-2">
+          <div className="py-6 text-center" role="status">
+            <p className="font-display mb-2 text-2xl text-lime text-glow-lime">
               Thanks for your submission!
             </p>
-            <p className="text-cream-dim text-sm">
+            <p className="text-sm text-snow-dim">
               We&apos;ll listen to your music and reach out to discuss next steps.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="artist-name" className="text-cream text-sm font-medium mb-1 block">
-                Name <span className="text-coral">*</span>
+              <label htmlFor="artist-name" className="mb-1.5 block text-sm font-bold text-snow">
+                Name <span className="text-pink" aria-hidden="true">*</span>
               </label>
               <input
                 id="artist-name"
@@ -139,13 +140,13 @@ export default function ArtistSubmissionForm() {
                 onChange={(e) => setName(e.target.value)}
                 required
                 disabled={status === "loading"}
-                className="w-full rounded-lg bg-navy-light border border-cream/10 px-4 py-3 text-base text-cream placeholder:text-cream/40 focus:outline-none focus:border-coral/50 transition-colors disabled:opacity-50"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-base text-snow placeholder:text-snow/40 transition-all focus:border-cyan focus:outline-none focus:shadow-[0_0_0_3px_rgba(53,232,255,0.2)] disabled:opacity-50"
               />
             </div>
 
             <div>
-              <label htmlFor="artist-email" className="text-cream text-sm font-medium mb-1 block">
-                Email <span className="text-coral">*</span>
+              <label htmlFor="artist-email" className="mb-1.5 block text-sm font-bold text-snow">
+                Email <span className="text-pink" aria-hidden="true">*</span>
               </label>
               <input
                 id="artist-email"
@@ -155,13 +156,13 @@ export default function ArtistSubmissionForm() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={status === "loading"}
-                className="w-full rounded-lg bg-navy-light border border-cream/10 px-4 py-3 text-base text-cream placeholder:text-cream/40 focus:outline-none focus:border-coral/50 transition-colors disabled:opacity-50"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-base text-snow placeholder:text-snow/40 transition-all focus:border-cyan focus:outline-none focus:shadow-[0_0_0_3px_rgba(53,232,255,0.2)] disabled:opacity-50"
               />
             </div>
 
             <div>
-              <label htmlFor="artist-genre" className="text-cream text-sm font-medium mb-1 block">
-                Genre <span className="text-cream/40">(optional)</span>
+              <label htmlFor="artist-genre" className="mb-1.5 block text-sm font-bold text-snow">
+                Genre <span className="font-medium text-snow-dim">(optional)</span>
               </label>
               <input
                 id="artist-genre"
@@ -170,13 +171,13 @@ export default function ArtistSubmissionForm() {
                 value={genre}
                 onChange={(e) => setGenre(e.target.value)}
                 disabled={status === "loading"}
-                className="w-full rounded-lg bg-navy-light border border-cream/10 px-4 py-3 text-base text-cream placeholder:text-cream/40 focus:outline-none focus:border-coral/50 transition-colors disabled:opacity-50"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-base text-snow placeholder:text-snow/40 transition-all focus:border-cyan focus:outline-none focus:shadow-[0_0_0_3px_rgba(53,232,255,0.2)] disabled:opacity-50"
               />
             </div>
 
             <div>
-              <label htmlFor="artist-music" className="text-cream text-sm font-medium mb-1 block">
-                Link to Music <span className="text-coral">*</span>
+              <label htmlFor="artist-music" className="mb-1.5 block text-sm font-bold text-snow">
+                Link to Music <span className="text-pink" aria-hidden="true">*</span>
               </label>
               <input
                 id="artist-music"
@@ -186,29 +187,29 @@ export default function ArtistSubmissionForm() {
                 onChange={(e) => setMusicLink(e.target.value)}
                 required
                 disabled={status === "loading"}
-                className="w-full rounded-lg bg-navy-light border border-cream/10 px-4 py-3 text-base text-cream placeholder:text-cream/40 focus:outline-none focus:border-coral/50 transition-colors disabled:opacity-50"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-base text-snow placeholder:text-snow/40 transition-all focus:border-cyan focus:outline-none focus:shadow-[0_0_0_3px_rgba(53,232,255,0.2)] disabled:opacity-50"
               />
             </div>
 
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full rounded-lg bg-coral px-6 py-3 text-base font-semibold text-navy whitespace-nowrap transition-colors hover:bg-coral-dark cursor-pointer disabled:opacity-50"
+              className="btn-neon mt-2 w-full disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {status === "loading" ? "Submitting..." : "Submit"}
+              {status === "loading" ? "Submitting..." : "Submit music"}
             </button>
 
             {status === "error" && (
-              <p className="text-red-400 text-xs text-center">{errorMsg}</p>
+              <p className="text-center text-sm font-semibold text-[#ff8a8a]" role="alert">{errorMsg}</p>
             )}
           </form>
         )}
 
-        <p className="text-cream/40 text-xs mt-4 text-center">
+        <p className="mt-5 text-center text-xs text-snow-dim">
           Or email us directly at{" "}
           <a
             href="mailto:support@bloxify.app?subject=Artist%20Music%20Submission"
-            className="text-coral hover:underline"
+            className="font-semibold text-cyan underline decoration-cyan/40 underline-offset-4 hover:decoration-cyan"
           >
             support@bloxify.app
           </a>
@@ -216,8 +217,9 @@ export default function ArtistSubmissionForm() {
       </div>
 
       {/* FAQ */}
-      <div className="glass rounded-2xl p-6 sm:p-8">
-        <h3 className="text-xl font-bold text-cream mb-4">Frequently Asked Questions</h3>
+      <div className="glass-neon-soft rounded-[2rem] p-6 sm:p-8">
+        <p className="font-display text-xs tracking-[0.2em] text-cyan text-glow-cyan">FAQ</p>
+        <h3 className="font-display mb-3 mt-2 text-2xl text-snow">Frequently Asked Questions</h3>
         <div>
           {faqs.map((faq) => (
             <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />

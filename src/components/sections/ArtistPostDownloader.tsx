@@ -36,11 +36,13 @@ export default function ArtistPostDownloader() {
         {variations.map((v) => (
           <button
             key={v.value}
+            type="button"
+            aria-pressed={variation === v.value}
             onClick={() => setVariation(v.value)}
             className={`px-4 py-2 rounded-full text-sm font-bold transition-all cursor-pointer ${
               variation === v.value
-                ? "bg-coral text-navy"
-                : "bg-cream/10 text-cream-dim hover:bg-cream/20"
+                ? "bg-gradient-to-br from-pink to-violet text-white shadow-[0_0_14px_rgba(255,63,211,0.55)]"
+                : "bg-white/10 text-snow-dim hover:bg-white/20 hover:text-snow"
             }`}
             title={v.description}
           >
@@ -54,11 +56,13 @@ export default function ArtistPostDownloader() {
         {formats.map((f) => (
           <button
             key={f.value}
+            type="button"
+            aria-pressed={format === f.value}
             onClick={() => setFormat(f.value)}
             className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
               format === f.value
-                ? "bg-coral text-navy"
-                : "bg-cream/10 text-cream-dim hover:bg-cream/20"
+                ? "bg-gradient-to-br from-pink to-violet text-white shadow-[0_0_14px_rgba(255,63,211,0.55)]"
+                : "bg-white/10 text-snow-dim hover:bg-white/20 hover:text-snow"
             }`}
           >
             {f.label}
@@ -72,11 +76,13 @@ export default function ArtistPostDownloader() {
           {featuredArtist.tracks.map((track, i) => (
             <button
               key={track.title}
+              type="button"
+              aria-pressed={trackIndex === i}
               onClick={() => setTrackIndex(i)}
               className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 trackIndex === i
-                  ? "bg-block-blue text-white"
-                  : "bg-cream/10 text-cream-dim hover:bg-cream/20"
+                  ? "bg-cyan text-[#06233a] shadow-[0_0_14px_rgba(53,232,255,0.55)]"
+                  : "bg-white/10 text-snow-dim hover:bg-white/20 hover:text-snow"
               }`}
             >
               {track.title}
@@ -86,12 +92,12 @@ export default function ArtistPostDownloader() {
       )}
 
       {/* Inline preview */}
-      <div className="rounded-xl overflow-hidden border border-cream/10 shadow-lg bg-navy-light">
+      <div className="overflow-hidden rounded-2xl border border-white/15 bg-space shadow-[0_10px_40px_rgba(0,0,0,0.5),0_0_24px_rgba(123,63,242,0.35)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           key={`${variation}-${format}-${trackIndex}`}
           src={inlineSrc}
-          alt={`${featuredArtist.name} - ${variation} (${format})`}
+          alt={`Preview of the ${featuredArtist.name} share image, ${variations.find((v) => v.value === variation)?.label} layout in ${format} format`}
           className={format === "story" ? "w-48 sm:w-56" : "w-56 sm:w-64"}
         />
       </div>
@@ -100,9 +106,9 @@ export default function ArtistPostDownloader() {
       <a
         href={downloadHref}
         download
-        className="flex items-center gap-2 bg-coral hover:bg-coral-dark text-navy font-bold text-sm px-5 py-2.5 rounded-full transition-colors shadow-lg"
+        className="btn-neon btn-neon--cyan btn-neon--sm"
       >
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <svg className="h-4 w-4" fill="none" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
         </svg>
         Download Image
