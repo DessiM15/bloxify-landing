@@ -28,13 +28,13 @@ const IS_DRAFT = RULES_STATUS === "draft";
 export const metadata: Metadata = {
   title: "2027 by 2027 — Win 2 VIP Passes to EDC Las Vegas 2027 | Bloxify",
   description:
-    "Help Bloxify reach 2,027 players and enter to win 2 VIP passes to EDC Las Vegas 2027. Free to enter. 18+, US only. No purchase necessary. See Official Rules.",
+    "Help Bloxify reach 2,027 players and enter to win 2 VIP passes to EDC Las Vegas 2027. Free to enter. 21+, US only. No purchase necessary. See Official Rules.",
   alternates: { canonical: "/2027" },
   // Keep the page out of search results until the rules are final.
   robots: IS_DRAFT ? { index: false, follow: false } : undefined,
   openGraph: {
     title: "2027 by 2027 — Help Bloxify reach 2,027 players",
-    description: "Enter to win 2 VIP passes to EDC Las Vegas 2027. Free to enter. 18+, US only.",
+    description: "Enter to win 2 VIP passes to EDC Las Vegas 2027. Free to enter. 21+, US only.",
     url: "https://bloxify.app/2027",
     siteName: "Bloxify",
     type: "website",
@@ -177,8 +177,8 @@ export default async function Giveaway2027Page() {
               accent="get 3 entries"
               body={
                 ENTRIES_OPEN
-                  ? "Enter during Phase 1 and you're a 2027 Helper: 3 entries in the drawing, automatically. 18+, US only."
-                  : `Entries open ${ENTRIES_OPEN_TARGET}. Enter during Phase 1 and you're a 2027 Helper: 3 entries, automatically. 18+, US only.`
+                  ? "Enter during Phase 1 and you're a 2027 Helper: 3 entries in the drawing, automatically. 21+, US only."
+                  : `Entries open ${ENTRIES_OPEN_TARGET}. Enter during Phase 1 and you're a 2027 Helper: 3 entries, automatically. 21+, US only.`
               }
               icon={<TicketsIcon />}
             />
@@ -192,14 +192,14 @@ export default async function Giveaway2027Page() {
             />
           </ol>
           <ul className="g27-sec__chips g27-it">
-            {["18+", "US only", "Free to enter", "No purchase necessary"].map((chip) => (
+            {["21+", "US only", "Free to enter", "No purchase necessary"].map((chip) => (
               <li key={chip}>{chip}</li>
             ))}
           </ul>
           <p className="g27-sec__note">
             One winner. Approximate retail value $2,632.15. Passes only: travel, lodging and all other costs are not
             included. Entries can never be bought, and you get none for watching ads, leaving reviews, or following
-            and liking. Under 18 or outside the US? You can&apos;t enter the drawing, but you still count toward the 2,027.
+            and liking. Under 21 or outside the US? You can&apos;t enter the drawing, but you still count toward the 2,027.
           </p>
         </section>
 
@@ -262,7 +262,7 @@ export default async function Giveaway2027Page() {
         <span aria-hidden="true" className="g27-cube hidden sm:block" style={{ ["--tone" as string]: "var(--pink)", right: "-14px", bottom: "-26px", transform: "rotate(10deg)" }} />
         <span aria-hidden="true" className="g27-cube hidden sm:block" style={{ ["--tone" as string]: "var(--yellow)", right: "70px", bottom: "-58px", transform: "rotate(-6deg)" }} />
         <p className="mx-auto max-w-3xl text-xs leading-relaxed text-snow-dim">
-          No purchase necessary. Open to legal residents of the 50 United States and DC, 18+.{" "}
+          No purchase necessary. Open to legal residents of the 50 United States and DC, 21+.{" "}
           {ENTRIES_OPEN ? "" : "Entries open 12/21/26 at 12:00 a.m. CT. "}Entries close 3/10/27 at
           11:59:59 p.m. CT. Sponsor: Steady Games Studio, LLC. Apple and Google are not sponsors of this promotion. Not
           affiliated with or endorsed by Insomniac Events or EDC.

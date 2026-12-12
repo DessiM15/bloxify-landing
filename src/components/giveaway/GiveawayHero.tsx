@@ -131,7 +131,7 @@ export default function GiveawayHero({
           </div>
 
           <p className="g27-hero__fine">
-            NO PURCHASE NECESSARY. Open to legal residents of the 50 United States and D.C., 18 or older.{" "}
+            NO PURCHASE NECESSARY. Open to legal residents of the 50 United States and D.C., 21 or older.{" "}
             {ENTRIES_OPEN ? "" : `Entries open ${ENTRIES_OPEN_TARGET} at 12:00 a.m. CT. `}
             Entries close March 10, 2027 at 11:59:59 p.m. CT. Odds depend on the number of entries. Void where
             prohibited. Sponsor: Steady Games Studio, LLC. Not sponsored by or affiliated with the event organizer,

@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
         <h1 className="text-3xl sm:text-4xl font-extrabold text-coral mb-1">
           Privacy Policy
         </h1>
-        <p className="text-cream-dim text-sm mb-10">Last updated: 2026-12-06</p>
+        <p className="text-cream-dim text-sm mb-10">Last updated: 2026-12-12</p>
 
         <div className="space-y-8 text-cream-dim leading-relaxed">
           <p>
@@ -116,7 +116,7 @@ export default function PrivacyPolicy() {
               so we can remove it.
             </p>
             <p className="mt-3">
-              The 2027 by 2027 Giveaway is open only to people who are 18 or older. See section 11.
+              The 2027 by 2027 Giveaway is open only to people who are 21 or older. See section 11.
             </p>
           </section>
 
@@ -202,13 +202,13 @@ export default function PrivacyPolicy() {
               address.
             </p>
             <p className="mb-3">
-              <strong className="text-cream">Why.</strong> To confirm you are eligible (18 or older and a legal
+              <strong className="text-cream">Why.</strong> To confirm you are eligible (21 or older and a legal
               resident of the 50 United States or DC), to make sure each person enters once, to prevent fraud, to
               count your entries, and to contact the winner. We send a one-time code to your email to confirm it is
               yours.
             </p>
             <p className="mb-3">
-              <strong className="text-cream">If you are under 18.</strong> We do not keep your date of birth or your
+              <strong className="text-cream">If you are under 21.</strong> We do not keep your date of birth or your
               email. We keep a note on your game account that it did not pass the age check, so the form cannot be
               submitted again, and a short-lived abuse-prevention record that is removed within 30 days.
             </p>
