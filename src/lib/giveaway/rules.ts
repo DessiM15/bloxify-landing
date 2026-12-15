@@ -20,14 +20,14 @@
  */
 
 /** The day entries open, at 12:00:00 a.m. Central Time. "" = not chosen yet. */
-export const PROMOTION_START_DATE: string = "December 21, 2026";
+export const PROMOTION_START_DATE: string = "December 28, 2026";
 
 /** What the rules and the site print for the start date. */
 export const START_DATE_TEXT = PROMOTION_START_DATE || "[START DATE]";
 
 export const RULES_STATUS: "draft" | "final" = PROMOTION_START_DATE ? "final" : "draft";
 export const RULES_VERSION = "2027-v1";
-export const RULES_LAST_UPDATED = "December 12, 2026";
+export const RULES_LAST_UPDATED = "December 15, 2026";
 
 export type RulesBlock =
   | string

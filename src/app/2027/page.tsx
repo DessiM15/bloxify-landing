@@ -263,7 +263,7 @@ export default async function Giveaway2027Page() {
         <span aria-hidden="true" className="g27-cube hidden sm:block" style={{ ["--tone" as string]: "var(--yellow)", right: "70px", bottom: "-58px", transform: "rotate(-6deg)" }} />
         <p className="mx-auto max-w-3xl text-xs leading-relaxed text-snow-dim">
           No purchase necessary. Open to legal residents of the 50 United States and DC, 21+.{" "}
-          {ENTRIES_OPEN ? "" : "Entries open 12/21/26 at 12:00 a.m. CT. "}Entries close 3/10/27 at
+          {ENTRIES_OPEN ? "" : "Entries open 12/28/26 at 12:00 a.m. CT. "}Entries close 3/10/27 at
           11:59:59 p.m. CT. Sponsor: Steady Games Studio, LLC. Apple and Google are not sponsors of this promotion. Not
           affiliated with or endorsed by Insomniac Events or EDC.
         </p>

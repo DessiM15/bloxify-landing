@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
         <h1 className="text-3xl sm:text-4xl font-extrabold text-coral mb-1">
           Privacy Policy
         </h1>
-        <p className="text-cream-dim text-sm mb-10">Last updated: 2026-12-12</p>
+        <p className="text-cream-dim text-sm mb-10">Last updated: 2026-12-15</p>
 
         <div className="space-y-8 text-cream-dim leading-relaxed">
           <p>
@@ -110,7 +110,7 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-xl font-bold text-cream mb-4">5. Children&apos;s Privacy</h2>
             <p>
-              Bloxify is rated 4+ on the App Store and E for Everyone on Google Play. The App is not directed at children under 13.
+              The App is not directed at children under 13.
               We do not knowingly collect personal information from children under 13. If
               you believe a child under 13 has provided us information, please contact us
               so we can remove it.
