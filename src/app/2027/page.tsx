@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getGiveawayStatus } from "@/lib/giveaway/status";
-import { ENTRIES_OPEN, ENTRIES_OPENED_ON, ENTRIES_OPEN_TARGET } from "@/lib/giveaway/campaign";
+import { CAMPAIGN_SKIN_ENABLED, ENTRIES_OPEN, ENTRIES_OPENED_ON, ENTRIES_OPEN_TARGET } from "@/lib/giveaway/campaign";
 import {
   RULES_INTRO,
   RULES_LAST_UPDATED,
@@ -30,8 +30,9 @@ export const metadata: Metadata = {
   description:
     "Help Bloxify reach 2,027 players and enter to win 2 VIP passes to EDC Las Vegas 2027. Free to enter. 21+, US only. No purchase necessary. See Official Rules.",
   alternates: { canonical: "/2027" },
-  // Keep the page out of search results until the rules are final.
-  robots: IS_DRAFT ? { index: false, follow: false } : undefined,
+  // Keep the page out of search results until the rules are final and the
+  // giveaway is promoted on the home page (CAMPAIGN_SKIN_ENABLED).
+  robots: IS_DRAFT || !CAMPAIGN_SKIN_ENABLED ? { index: false, follow: false } : undefined,
   openGraph: {
     title: "2027 by 2027 — Help Bloxify reach 2,027 players",
     description: "Enter to win 2 VIP passes to EDC Las Vegas 2027. Free to enter. 21+, US only.",
