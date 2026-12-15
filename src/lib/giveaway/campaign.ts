@@ -14,7 +14,10 @@
  */
 import { RULES_STATUS, START_DATE_TEXT } from "./rules";
 
-export const CAMPAIGN_SKIN_ENABLED = true;
+// OFF until both stores approve the update (owners, 2026-12-15). /2027 and the
+// rules are public before that, because the app links to them. Set to true and
+// deploy when Dessiah says so.
+export const CAMPAIGN_SKIN_ENABLED: boolean = false;
 
 /**
  * Can people enter yet?

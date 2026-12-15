@@ -25,7 +25,7 @@ export default function TermsOfService() {
         <h1 className="text-3xl sm:text-4xl font-extrabold text-coral mb-1">
           Terms of Service
         </h1>
-        <p className="text-cream-dim text-sm mb-10">Last updated: 2026-06-29</p>
+        <p className="text-cream-dim text-sm mb-10">Last updated: 2026-12-15</p>
 
         <div className="space-y-8 text-cream-dim leading-relaxed">
           <p>
@@ -41,8 +41,8 @@ export default function TermsOfService() {
           <section>
             <h2 className="text-xl font-bold text-cream mb-4">1. Eligibility</h2>
             <p>
-              Bloxify is rated for ages 13 and up. You must be at least 13 years old to
-              use the App. If you are under the age of majority in your jurisdiction, you
+              You must be at least 13 years old to use Bloxify. Age ratings are set by each
+              app store and are shown on the store listing. If you are under the age of majority in your jurisdiction, you
               must have permission from a parent or legal guardian, who agrees to be bound
               by these Terms on your behalf. By using the App, you represent that you meet
               these requirements.
