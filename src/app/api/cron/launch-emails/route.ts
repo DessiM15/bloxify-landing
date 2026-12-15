@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 // Launch: June 4, 2026 12:00 CDT (17:00 UTC June 4)
 const LAUNCH_UTC = new Date("2026-06-04T17:00:00Z");
-const FROM = "Bloxify <hello@updates.bloxify.app>";
+const FROM = "Bloxify <support@bloxify.app>";
 
 type EmailTier = {
   label: string;

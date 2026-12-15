@@ -37,7 +37,7 @@ export async function POST(request: Request) {
 
     // Fire-and-forget admin notification
     resend.emails.send({
-      from: "Bloxify Waitlist <hello@updates.bloxify.app>",
+      from: "Bloxify Waitlist <support@bloxify.app>",
       to: "support@bloxify.app",
       subject: `New Waitlist Signup: ${trimmed}`,
       text: `New signup on the Bloxify launch waitlist:\n\n${trimmed}\n\nTime: ${new Date().toISOString()}`,
